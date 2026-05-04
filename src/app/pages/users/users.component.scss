@@ -1,0 +1,66 @@
+.page { padding: 1.5rem; max-width: 960px; margin: 0 auto; }
+
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 1.5rem; padding-bottom: 1rem;
+  border-bottom: 0.5px solid #e0dfd8;
+
+  &-left { display: flex; align-items: center; gap: 10px; }
+  &-right { display: flex; gap: 8px; }
+  h1 { font-size: 18px; font-weight: 500; }
+}
+
+.card {
+  background: white; border: 0.5px solid #e0dfd8;
+  border-radius: 12px; padding: 1.5rem;
+}
+
+.loading-state { text-align: center; padding: 2rem; color: #888; font-size: 14px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+
+.table-wrap { overflow-x: auto; }
+
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { text-align: left; color: #888; font-weight: 500; padding: 8px 10px; border-bottom: 0.5px solid #e0dfd8; }
+td { padding: 10px; border-bottom: 0.5px solid #e0dfd8; vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+
+.avatar { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+.fullname { font-weight: 500; }
+.email { color: #888; font-size: 12px; }
+.actions { display: flex; gap: 6px; }
+
+.pagination {
+  display: flex; align-items: center; gap: 8px; justify-content: flex-end;
+  margin-top: 1rem;
+  span { font-size: 13px; color: #888; }
+}
+
+.badge-success { font-size: 11px; padding: 2px 8px; border-radius: 99px; background: #EAF3DE; color: #3B6D11; font-weight: 500; }
+.badge-info { font-size: 11px; padding: 2px 8px; border-radius: 99px; background: #E6F1FB; color: #185FA5; font-weight: 500; }
+
+.btn {
+  height: 36px; padding: 0 16px; border-radius: 8px; font-size: 14px; font-weight: 500;
+  cursor: pointer; border: 0.5px solid #ccc; background: transparent; color: #1a1a1a; transition: all 0.15s;
+  display: inline-flex; align-items: center;
+
+  &:hover:not(:disabled) { background: #f5f5f3; }
+  &:disabled { opacity: 0.5; cursor: not-allowed; }
+  &-sm { height: 28px; padding: 0 10px; font-size: 12px; }
+  &-primary { background: #185FA5; color: #E6F1FB; border-color: #185FA5; &:hover:not(:disabled) { background: #0C447C; } }
+  &-danger { color: #A32D2D; border-color: #F09595; &:hover { background: #FCEBEB; } }
+}
+
+.spinner {
+  width: 14px; height: 14px; border: 2px solid currentColor; border-top-color: transparent;
+  border-radius: 50%; animation: spin 0.6s linear infinite; display: inline-block;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.toast {
+  position: fixed; bottom: 1.5rem; right: 1.5rem;
+  padding: 10px 16px; border-radius: 8px; font-size: 13px; font-weight: 500;
+  opacity: 0; transition: opacity 0.2s; pointer-events: none;
+  &.show { opacity: 1; }
+  &.success { background: #EAF3DE; color: #27500A; border: 0.5px solid #C0DD97; }
+  &.error { background: #FCEBEB; color: #791F1F; border: 0.5px solid #F7C1C1; }
+}

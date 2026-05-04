@@ -1,0 +1,11 @@
+<div class="overlay" (click)="cancelled.emit()">
+  <div class="modal" (click)="$event.stopPropagation()">
+    <h2>Xác nhận xóa</h2>
+    <p>Bạn có chắc chắn muốn xóa người dùng <strong>{{ userName }}</strong>?</p>
+    <div class="modal-footer">
+      <button class="btn" (click)="cancelled.emit()">Hủy</button>
+      <button class="btn btn-danger" (click)="confirmed.emit()">Xóa</button>
+    </div>
+  </div>
+</div>
+

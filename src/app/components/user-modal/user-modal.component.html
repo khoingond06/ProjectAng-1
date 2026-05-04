@@ -1,0 +1,25 @@
+<div class="overlay" (click)="cancelled.emit()">
+  <div class="modal" (click)="$event.stopPropagation()">
+    <h2>{{ user ? 'Sửa người dùng #' + user.id : 'Thêm người dùng' }}</h2>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <div class="field">
+        <label>Tên</label>
+        <input formControlName="name" placeholder="Nhập tên" [class.invalid]="name.invalid && name.touched" />
+        <span class="error" *ngIf="name.touched && name.hasError('required')">Vui lòng nhập tên</span>
+      </div>
+      <div class="field">
+        <label>Nghề nghiệp</label>
+        <input formControlName="job" placeholder="Nhập nghề nghiệp" [class.invalid]="job.invalid && job.touched" />
+        <span class="error" *ngIf="job.touched && job.hasError('required')">Vui lòng nhập nghề nghiệp</span>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" (click)="cancelled.emit()">Hủy</button>
+        <button type="submit" class="btn btn-primary" [disabled]="loading">
+          <span *ngIf="loading" class="spinner"></span>
+          {{ user ? 'Cập nhật' : 'Thêm' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

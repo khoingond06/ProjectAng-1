@@ -1,0 +1,73 @@
+<div class="page">
+  <div class="topbar">
+    <div class="topbar-left">
+      <h1>Người dùng</h1>
+      <span class="badge-success">Đã xác thực</span>
+    </div>
+    <div class="topbar-right">
+      <button class="btn btn-primary btn-sm" (click)="openAdd()">+ Thêm</button>
+      <button class="btn btn-sm" (click)="logout()">Đăng xuất</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="loading-state" *ngIf="loading">
+      <span class="spinner"></span> Đang tải...
+    </div>
+
+    <ng-container *ngIf="!loading">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Avatar</th>
+              <th>Họ tên</th>
+              <th>Email</th>
+              <th>ID</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let user of users">
+              <td><img [src]="user.avatar" [alt]="user.first_name" class="avatar" /></td>
+              <td class="fullname">{{ user.first_name }} {{ user.last_name }}</td>
+              <td class="email">{{ user.email }}</td>
+              <td><span class="badge-info">#{{ user.id }}</span></td>
+              <td>
+                <div class="actions">
+                  <button class="btn btn-sm" (click)="openEdit(user)">Sửa</button>
+                  <button class="btn btn-sm btn-danger" (click)="openDelete(user)">Xóa</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pagination">
+        <span>Trang {{ currentPage }} / {{ totalPages }}</span>
+        <button class="btn btn-sm" [disabled]="currentPage <= 1" (click)="changePage(-1)">← Trước</button>
+        <button class="btn btn-sm" [disabled]="currentPage >= totalPages" (click)="changePage(1)">Tiếp →</button>
+      </div>
+    </ng-container>
+  </div>
+</div>
+
+<app-user-modal
+  *ngIf="showModal"
+  [user]="editingUser"
+  [loading]="modalLoading"
+  (submitted)="onModalSubmit($event)"
+  (cancelled)="showModal = false">
+</app-user-modal>
+
+<app-confirm-dialog
+  *ngIf="showConfirm"
+  [userName]="deletingUser?.first_name + ' ' + deletingUser?.last_name"
+  (confirmed)="onConfirmDelete()"
+  (cancelled)="showConfirm = false">
+</app-confirm-dialog>
+
+<div class="toast" [class.show]="toast.show" [class.success]="toast.type === 'success'" [class.error]="toast.type === 'error'">
+  {{ toast.msg }}
+</div>
